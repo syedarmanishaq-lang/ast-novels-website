@@ -2,7 +2,7 @@
 /* Deploy sync: ensures latest tree (novels/ SEO pages + downloads + goals) is the production build. */
 var CACHE = 'ast-library-v2-20261214d';
 var NOVEL_PAGES = [
-  './novels/chandni-raat.html'
+  './novels/amanat-e-noor-chapter-1.html'
 ];
 var SHELL = [
   './',
