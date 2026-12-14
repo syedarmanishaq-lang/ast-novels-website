@@ -1,6 +1,6 @@
 /* AST Library service worker — offline-first reading. v1: clean-URL routing (cache refresh). */
 /* Deploy sync: ensures latest tree (novels/ SEO pages + downloads + goals) is the production build. */
-var CACHE = 'ast-library-v1';
+var CACHE = 'ast-library-v2-20261214c';
 var NOVEL_PAGES = [
   './novels/chandni-raat.html'
 ];
@@ -16,11 +16,11 @@ var SHELL = [
   './stats.html',
   './privacy-policy.html',
   './offline.html',
-  './css/style.css',
-  './js/main.js',
-  './js/site.js',
-  './js/reader.js',
-  './js/platform.js',
+  './css/style.css?v=20261214c',
+  './js/main.js?v=20261214c',
+  './js/site.js?v=20261214c',
+  './js/reader.js?v=20261214c',
+  './js/platform.js?v=20261214c',
   './manifest.json',
   './data/novels/index.json',
   './img/favicon.svg',
