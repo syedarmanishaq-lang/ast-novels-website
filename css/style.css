@@ -232,6 +232,10 @@ select.tool-btn{appearance:none;padding-right:26px;background-image:url("data:im
 .reader[data-theme="night"] .prose p:first-of-type::first-letter{color:var(--gold)}
 .reader[data-theme="dark"] .prose p:first-of-type::first-letter{color:var(--gold)}
 .prose.urdu{direction:rtl;text-align:right;font-family:var(--urdu);line-height:calc(var(--rlh,1.9)*1.26);font-size:1.12em}
+/* ---- Copy protection (AST Library reader): read-only text ---- */
+/* Deterrent only: screenshots cannot be fully blocked on the web. */
+.reader .prose{user-select:none;-webkit-user-select:none;-ms-user-select:none;-webkit-touch-callout:none}
+.reader .prose img{-webkit-user-drag:none}
 .prose.urdu p:first-of-type::first-letter{float:right;margin:6px 0 0 10px}
 .reader-nav{display:flex;justify-content:space-between;gap:14px;max-width:720px;margin:0 auto;padding:0 26px 90px}
 .reader-nav a{flex:1;text-decoration:none;border:1px solid var(--rline);background:var(--rbar);border-radius:12px;padding:18px 20px;transition:transform .18s}
@@ -304,20 +308,6 @@ footer{background:var(--ink);color:#B9AC8D;margin-top:0}
 .offline-hero h1{font-family:var(--serif-display);font-size:42px;margin-bottom:12px}
 .offline-hero p{color:var(--muted);max-width:480px;margin:0 auto 28px}
 
-/* ---------- translate widget (compact & elegant) ---------- */
-#google_translate_element{margin-left:4px;display:inline-flex;align-items:center}
-#google_translate_element .goog-te-gadget{font-family:var(--sans)!important;font-size:0!important;line-height:1}
-#google_translate_element .goog-te-gadget .goog-te-combo{
-  font-family:var(--sans);font-size:12px;font-weight:500;color:var(--ink-soft);
-  border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--card);
-  outline:none;cursor:pointer;max-width:130px;height:28px;
-}
-#google_translate_element .goog-te-gadget .goog-te-combo:hover{border-color:var(--accent)}
-#google_translate_element .goog-te-gadget span{display:none!important}
-.goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
-body{top:0!important}
-.skiptranslate iframe{display:none!important}
-.goog-te-gadget-icon{display:none!important}
 
 /* ---------- small-screen refinements (added 2026-10-13) ---------- */
 @media (max-width:600px){
@@ -335,8 +325,6 @@ body{top:0!important}
   .bookmark-fab{bottom:20px;right:20px;width:52px;height:52px}
 }
 @media (max-width:480px){
-  /* keep brand + hamburger + translate on one row */
-  #google_translate_element .goog-te-gadget .goog-te-combo{max-width:96px;font-size:11px}
   .nav-inner{padding:12px 16px;gap:14px}
   .brand-name{font-size:21px}
   .hero-cta .btn{flex:1;text-align:center}
@@ -591,3 +579,90 @@ mark.find-hit.cur{background:var(--accent);color:#FFF8EC;box-shadow:0 0 0 3px rg
   .findbar{padding:10px 14px;gap:6px}
   .quote-fab{font-size:12.5px;padding:9px 15px}
 }
+
+/* ---- Author credit line (novel detail page) ---- */
+.author-credit{margin:10px 0 0;font-size:14px;line-height:1.6;color:var(--muted,#666)}
+.author-credit.urdu{font-family:var(--urdu);font-size:17px;line-height:2}
+
+/* ============================================================
+   Istanbul Teal — Option C (2026-12-14)
+   Peacock teal + sand + gold, Mughal arches, Kalukhan→Istanbul.
+   Solid colours, human-made, no glassmorphism/AI gloss.
+   ============================================================ */
+:root{
+  --paper:#F7F1E3; --paper-deep:#EFE4CB; --card:#FFFDF6;
+  --ink:#123332; --ink-soft:#33514E; --muted:#7A8578;
+  --accent:#0B3B3A; --accent-deep:#072726; --teal:#0E6B66; --teal-soft:#CFE0D8;
+  --gold:#D9A441; --gold-deep:#B9822E; --gold-soft:#EAD9AC;
+  --line:#E7DCC2; --shadow:0 18px 45px rgba(18,51,50,.14);
+}
+::selection{background:var(--teal);color:#fff}
+.topline{background:var(--gold);height:5px}
+nav{background:rgba(247,241,227,.96)}
+.brand-mark{background:var(--accent)}
+.brand-name span{color:var(--gold-deep)}
+.nav-links a:hover,.nav-links a.active{color:var(--teal)}
+.nav-links a.active::after{background:var(--gold)}
+.btn{background:var(--accent);border-color:var(--accent);color:#F7F1E3!important}
+.btn:hover{background:var(--accent-deep);box-shadow:0 12px 26px rgba(11,59,58,.32)}
+.btn-ghost{background:transparent;color:var(--accent)!important;border-color:var(--accent)}
+.btn-ghost:hover{background:var(--accent);color:#F7F1E3!important}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#123332!important}
+.btn-gold:hover{background:#c9932f;box-shadow:0 12px 26px rgba(217,164,65,.4)}
+.eyebrow{color:var(--teal)}
+/* hero: deep teal, arch-framed covers, gentle rise */
+.hero{background:var(--accent);color:#F7F1E3;border-bottom:5px solid var(--gold)}
+.hero h1{font-size:64px}
+.hero h1 em{color:var(--gold)}
+.hero .lede{color:var(--teal-soft)}
+.hero-urdu{font-family:var(--urdu);font-size:34px;line-height:2;color:var(--gold-soft);margin-bottom:6px}
+.hero-stats b{color:var(--gold)}
+.hero-stats span{color:#9DB8AF}
+.hero-books{align-items:end}
+.hero-books a{background:#0E4A48;border:1px solid #2A6562;border-radius:999px 999px 18px 18px;padding:14px 14px 16px;box-shadow:0 28px 55px rgba(0,0,0,.4);animation:archRise 1s cubic-bezier(.2,.7,.3,1) both}
+.hero-books a:nth-child(2){background:#0A3332;animation-delay:.15s}
+.hero-books a:nth-child(3){animation-delay:.3s}
+.hero-books img{border-radius:999px 999px 10px 10px}
+@keyframes archRise{from{opacity:0;transform:translateY(44px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hero-books a{animation:none}}
+/* cards */
+.book-card{border-radius:20px}
+.book-card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 26px 48px rgba(18,51,50,.18)}
+.book-cover img{border-radius:0}
+.book-lang{background:rgba(11,59,58,.88);color:#F7F1E3}
+.book-dl{background:var(--gold);color:#123332}
+.book-title{letter-spacing:-.2px}
+.feat-card{border-radius:20px}
+.feat-card:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(18,51,50,.16)}
+.feat-card img{border-radius:999px 999px 12px 12px}
+.feat-card .read-link{color:var(--teal)}
+.featured{background:var(--paper-deep)}
+.quote-band{background:var(--accent);border:none}
+.quote-band blockquote{color:#F7F1E3;font-family:var(--urdu);font-style:normal;line-height:2.1}
+.quote-band cite{color:var(--gold)}
+.step{border-radius:20px}
+.step .num{color:var(--gold-deep)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#F7F1E3}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.search-box input:focus,.review-form input:focus,.review-form textarea:focus,.sortsel:focus{border-color:var(--teal)}
+/* novel + reader accents */
+.novel-cover{border-radius:999px 999px 18px 18px;padding:14px;background:#0E4A48;border:1px solid #2A6562}
+.novel-cover img{border-radius:999px 999px 10px 10px}
+.novel-info .kicker{color:var(--teal)}
+.tag.accent{background:var(--accent);border-color:var(--accent);color:#F7F1E3}
+.chapter-row .ch-num{color:var(--gold-deep)}
+.chapter-row .ch-go{color:var(--teal)}
+.prose p:first-of-type::first-letter{color:var(--teal)}
+.bookmark-fab{background:var(--accent);box-shadow:0 12px 28px rgba(11,59,58,.45)}
+.bookmark-fab.saved{background:var(--gold);color:#123332}
+.progress-track{background:var(--gold)}
+.stat-card b{color:var(--teal)}
+.rating .stars,.rate-stars button.lit{color:var(--gold-deep)}
+/* footer teal */
+footer{background:var(--accent-deep);color:var(--teal-soft)}
+.foot-col a{color:var(--teal-soft)}
+.foot-col a:hover{color:var(--gold)}
+.foot-col h4{color:var(--gold)}
+.foot-bottom{border-top-color:#1C4A48;color:#8FA89F}
+.toast{background:var(--accent);color:#F7F1E3}
+@media (max-width:720px){.hero h1{font-size:40px}.hero-urdu{font-size:26px}}
