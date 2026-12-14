@@ -119,7 +119,7 @@
     var ov = AN.getOverride(slug);
     if(ov && ov.status === 'draft') return Promise.reject(new Error('draft'));
     if(ov && ov.chapters) return Promise.resolve(ov);
-    if(SB) return sbNovel(slug).catch(function(){ return localNovel(slug); });
+    if(SB) return sbNovel(slug).then(function(n){ if(!n.chapters||!n.chapters.length||!String(n.chapters[0].text||'').trim()) return localNovel(slug); return n; }).catch(function(){ return localNovel(slug); });
     return localNovel(slug);
   }
   function localNovel(slug){
