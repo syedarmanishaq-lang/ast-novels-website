@@ -1,4 +1,4 @@
-/* AST Novels — shared site JS: nav, reveal, PWA install, service worker. */
+/* AST Library — shared site JS: nav, reveal, PWA install, service worker. */
 (function(){
   'use strict';
 
@@ -118,7 +118,7 @@
     m.className = 'install-modal';
     m.setAttribute('role', 'dialog');
     m.setAttribute('aria-modal', 'true');
-    m.setAttribute('aria-label', 'Install AST Novels app');
+    m.setAttribute('aria-label', 'Install AST Library app');
     var stepsHTML =
       '<ol class="im-steps">' +
         '<li><b>Android · Chrome:</b> tap the <b>&#8942;</b> menu, then <b>Install app</b> (or <b>Add to Home screen</b>).</li>' +
@@ -129,8 +129,8 @@
       '<div class="im-backdrop"></div>' +
       '<div class="im-card">' +
         '<button class="im-close" aria-label="Close">&times;</button>' +
-        '<div class="im-icon"><img src="/img/icon-192.png" alt="AST Novels app icon" width="76" height="76"></div>' +
-        '<h3 class="serif">Get the AST Novels app</h3>' +
+        '<div class="im-icon"><img src="/img/icon-192.png" alt="AST Library app icon" width="76" height="76"></div>' +
+        '<h3 class="serif">Get the AST Library app</h3>' +
         '<p class="im-sub">Your library, on your home screen.</p>' +
         '<ul class="im-bullets">' +
           '<li><span class="im-tick">&#10003;</span> Read offline — anywhere, no internet needed</li>' +
@@ -179,7 +179,7 @@
     document.body.style.overflow = '';
   }
   // expose for footer link + any future buttons
-  window.ASTNovelsInstall = { open: function(){ openInstallModal(true); } };
+  window.ASTLibraryInstall = { open: function(){ openInstallModal(true); } };
 
   /* ---------- footer "Install app" link: always available, even if auto-prompt never fires ---------- */
   var installLink = document.getElementById('installAppLink');
@@ -188,10 +188,20 @@
     if(isStandalone() || alreadyInstalled()){ installLink.style.display = 'none'; }
     installLink.addEventListener('click', function(e){
       e.preventDefault();
-      if(window.ASTNovelsInstall) window.ASTNovelsInstall.open();
+      if(window.ASTLibraryInstall) window.ASTLibraryInstall.open();
     });
   }
 
   /* expose shared helpers */
-  window.ASTNovels = { esc: esc, words: words, getOverride: getOverride, listOverrides: listOverrides, listTrash: listTrash, isTrashed: isTrashed };
+  window.ASTLibrary = { esc: esc, words: words, getOverride: getOverride, listOverrides: listOverrides, listTrash: listTrash, isTrashed: isTrashed };
+})();
+
+/* parallax hero books + count-up stats (rAF, transform only) */
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var hb=document.querySelector('.hero-books');var tick=false;
+addEventListener('scroll',function(){if(tick||!hb)return;tick=true;requestAnimationFrame(function(){var y=scrollY;if(y<700)hb.style.transform='translateY('+(y*.08)+'px)';tick=false;});},{passive:true});
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io2.unobserve(e.target);
+var end=parseInt(e.target.textContent,10);if(isNaN(end))return;var t0=performance.now();
+(function step(t){var p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3)))+(p===1&&e.target.dataset.suffix?e.target.dataset.suffix:'');if(p<1)requestAnimationFrame(step);})(t0);});},{threshold:.6});
+document.querySelectorAll('.hero-stats b').forEach(function(b){var m=b.textContent.match(/^(\d+)(\D*)$/);if(m){b.dataset.suffix=m[2];io2.observe(b);}});
 })();
