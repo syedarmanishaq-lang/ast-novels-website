@@ -1,17 +1,16 @@
 [
   {
-    "slug": "chandni-raat",
-    "title": "چاندنی رات",
-    "title_en": "Moonlit Night",
-    "author": "AST Library",
+    "slug": "amanat-e-noor",
+    "title": "امانتِ نور",
+    "title_en": "Amanat-e-Noor",
+    "author": "Arman Ishaq",
     "language": "ur",
-    "genre": "Kahani",
-    "description": "دادا جان ہر چاندنی رات چھت پر دیا کیوں جلاتے تھے؟ ایک لڑکے اور پرانی کتابوں کی محبت بھری کہانی۔ An original AST Library Urdu sample story — read Urdu stories online free.",
-    "cover": "img/covers/chandni-raat.jpg",
+    "genre": "Romance",
+    "description": "Amanat-e-Noor Chapter 1 — باب اول: خلا by Arman Ishaq. Read the first chapter of the original Urdu novel from Kalukhan to Istanbul free online. امانتِ نور کا پہلا باب مفت پڑھیں۔",
+    "cover": "img/covers/amanat-e-noor.jpg",
     "featured": true,
-    "sample": true,
     "chapterCount": 1,
-    "wordCount": 309,
+    "wordCount": 2232,
     "year": 2026
   }
 ]
