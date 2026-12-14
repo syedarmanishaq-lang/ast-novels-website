@@ -666,3 +666,28 @@ footer{background:var(--accent-deep);color:var(--teal-soft)}
 .foot-bottom{border-top-color:#1C4A48;color:#8FA89F}
 .toast{background:var(--accent);color:#F7F1E3}
 @media (max-width:720px){.hero h1{font-size:40px}.hero-urdu{font-size:26px}}
+
+/* ===== Motion pack: ticker, parallax, stagger, shine (perf-safe: transform/opacity only) ===== */
+.ticker{overflow:hidden;background:var(--gold);color:#123332;padding:11px 0;white-space:nowrap}
+.ticker-track{display:inline-block;animation:tick 36s linear infinite;font-family:var(--serif-display);font-size:18px;font-weight:600;letter-spacing:.4px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{margin:0 26px}
+.ticker-track .urdu-t{font-family:var(--urdu);font-size:16px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{transition:opacity .85s cubic-bezier(.2,.7,.3,1),transform .85s cubic-bezier(.2,.7,.3,1)}
+.book-grid .reveal:nth-child(4n+2),.feat-grid .reveal:nth-child(2){transition-delay:.08s}
+.book-grid .reveal:nth-child(4n+3),.feat-grid .reveal:nth-child(3){transition-delay:.16s}
+.book-grid .reveal:nth-child(4n+4){transition-delay:.24s}
+.hero-books a{will-change:transform}
+.book-card,.feat-card{position:relative}
+.book-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,248,230,.35) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none}
+.book-card:hover .book-cover::after{transform:translateX(120%)}
+.btn{position:relative;overflow:hidden}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--gold);border-radius:2px;transition:right .3s ease}
+.nav-links a:hover::after{right:0}
+.quote-band blockquote{animation:quoteFloat 7s ease-in-out infinite}
+@keyframes quoteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.step{transition:transform .3s ease,box-shadow .3s ease}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.chapter-row:hover{padding-left:30px}
+@media (prefers-reduced-motion:reduce){.ticker-track,.quote-band blockquote{animation:none}.book-cover::after{display:none}}
