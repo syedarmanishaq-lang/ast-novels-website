@@ -1,6 +1,6 @@
 /* AST Library service worker — offline-first reading. v1: clean-URL routing (cache refresh). */
 /* Deploy sync: ensures latest tree (novels/ SEO pages + downloads + goals) is the production build. */
-var CACHE = 'ast-library-v2-20261215a';
+var CACHE = 'ast-library-v2-20261215b';
 var NOVEL_PAGES = [
   './novels/amanat-e-noor-chapter-1.html'
 ];
@@ -16,11 +16,11 @@ var SHELL = [
   './stats.html',
   './privacy-policy.html',
   './offline.html',
-  './css/style.css?v=20261215a',
-  './js/main.js?v=20261215a',
-  './js/site.js?v=20261215a',
-  './js/reader.js?v=20261215a',
-  './js/platform.js?v=20261215a',
+  './css/style.css?v=20261215b',
+  './js/main.js?v=20261215b',
+  './js/site.js?v=20261215b',
+  './js/reader.js?v=20261215b',
+  './js/platform.js?v=20261215b',
   './manifest.json',
   './data/novels/index.json',
   './img/favicon.svg',
