@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=20261215a">
+<link rel="stylesheet" href="/css/style.css?v=20261215b">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
 {"@type":"ListItem","position":1,"name":"Home","item":"https://ast-novels.vercel.app/"},
@@ -82,7 +82,7 @@
   /* Early book title: show the real book name + page title immediately from the
      ?id= param, before the reader data fetch finishes. Titles/author names are
      copied from the existing catalog (data/novels/index.json) — nothing new. */
-  (function(){try{var B={'amanat-e-noor':'Amanat-e-Noor — Arman Ishaq','jala-hua-khat':'Jala Hua Khat — Arman Ishaq','har-jahan':'Har Jahan — Arman Ishaq','wo-diary':'Wo Diary — Arman Ishaq','trust-of-light':'The Trust of Light — Arman Ishaq','burnt-letter':'The Burnt Letter — Arman Ishaq'};var pm=window.location.pathname.match(/^\/novel\/([^\/]+)\/?$/);var id=(pm&&pm[1])||new URLSearchParams(window.location.search).get('id');var b=id&&B[id];if(b){var can=document.querySelector('link[rel="canonical"]');if(can)can.setAttribute('href','https://ast-novels.vercel.app/novel/'+id);document.title='Read '+b+' Online Free | AST Library';var e=document.querySelector('#novelRoot .empty-state .big');if(e)e.textContent='Opening '+b+'…';}}catch(err){}})();
+  (function(){try{var B={'amanat-e-noor':'Amanat-e-Noor — Arman Ishaq','jala-hua-khat':'Jala Hua Khat — Arman Ishaq','har-jahan':'Har Jahan — Arman Ishaq','wo-diary':'Wo Diary — Arman Ishaq','trust-of-light':'The Trust of Light — Arman Ishaq','burnt-letter':'The Burnt Letter — Arman Ishaq'};var pm=window.location.pathname.match(/^\/novel\/([^\/]+)\/?$/);var id=(pm&&pm[1])||new URLSearchParams(window.location.search).get('id');var b=id&&B[id];if(b){var can=document.querySelector('link[rel="canonical"]');if(can)can.setAttribute('href','https://ast-novels.vercel.app/novel/'+id);document.title='Read '+b+' Online Free | AST Library';var e=document.querySelector('#novelRoot .empty-state .big');if(e)e.textContent='Opening '+b+'…';if(id==='amanat-e-noor'){var r=document.getElementById('novelRoot');if(r)r.innerHTML='<div class="empty-state"><div class="big urdu">امانتِ نور</div><p>Arman Ishaq</p><p style="margin-top:18px"><a class="btn" href="/read.html?id=amanat-e-noor&ch=0">Chapter 1 — باب اول: خلا پڑھیں</a></p><p style="margin-top:12px"><a href="/novels/amanat-e-noor-chapter-1.html">Amanat-e-Noor Chapter 1 page</a></p></div>';}}}catch(err){}})();
   </script>
   <noscript>
     <div class="wrap">
@@ -132,9 +132,9 @@
 </nav>
 </footer>
 
-<script src="/js/main.js?v=20261215a"></script>
-<script src="/js/sb.js?v=20261215a"></script>
-<script src="/js/platform.js?v=20261215a"></script>
-<script src="/js/site.js?v=20261215a"></script>
+<script src="/js/main.js?v=20261215b"></script>
+<script src="/js/sb.js?v=20261215b"></script>
+<script src="/js/platform.js?v=20261215b"></script>
+<script src="/js/site.js?v=20261215b"></script>
 </body>
 </html>
