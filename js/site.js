@@ -68,8 +68,10 @@
 
   /* Load catalog: Supabase first, local JSON fallback (offline/PWA). */
   function loadCatalog(){
-    if(!SB) return localCatalog();
-    return sbCatalog().catch(function(){ return localCatalog(); });
+    var clean=function(list){return list.filter(function(n){return !/chandni/i.test((n.slug||'')+' '+(n.title_en||'')+' '+(n.title||''));});};
+    var ensureAmanat=function(list){list=clean(list);if(list.some(function(n){return n.slug==='amanat-e-noor';}))return list;return localCatalog().then(function(local){var a=local.filter(function(n){return n.slug==='amanat-e-noor';});return a.concat(list);}).catch(function(){return list;});};
+    if(!SB) return localCatalog().then(clean);
+    return sbCatalog().then(ensureAmanat).catch(function(){ return localCatalog().then(clean); });
   }
   function localCatalog(){
     return fetchJSON('/data/novels/index.json').then(function(list){
@@ -114,7 +116,7 @@
   }
 
   /* Full novel (with chapters): Supabase first, local JSON fallback. */
-  function loadNovel(slug){
+  function loadNovel(slug){ if(/chandni/i.test(slug)) return Promise.reject(new Error('removed'));
     if(AN.isTrashed(slug)) return Promise.reject(new Error('trashed'));
     var ov = AN.getOverride(slug);
     if(ov && ov.status === 'draft') return Promise.reject(new Error('draft'));
