@@ -1,6 +1,6 @@
 /* AST Library service worker — offline-first reading. v1: clean-URL routing (cache refresh). */
 /* Deploy sync: ensures latest tree (novels/ SEO pages + downloads + goals) is the production build. */
-var CACHE = 'ast-library-v2-20261215b';
+var CACHE = 'ast-library-v2-20261231a';
 var NOVEL_PAGES = [
   './novels/amanat-e-noor-chapter-1.html'
 ];
@@ -16,11 +16,11 @@ var SHELL = [
   './stats.html',
   './privacy-policy.html',
   './offline.html',
-  './css/style.css?v=20261215b',
-  './js/main.js?v=20261215b',
-  './js/site.js?v=20261215b',
-  './js/reader.js?v=20261215b',
-  './js/platform.js?v=20261215b',
+  './css/style.css?v=20261231a',
+  './js/main.js?v=20261231a',
+  './js/site.js?v=20261231a',
+  './js/reader.js?v=20261231a',
+  './js/platform.js?v=20261231a',
   './manifest.json',
   './data/novels/index.json',
   './img/favicon.svg',
@@ -80,7 +80,18 @@ self.addEventListener('fetch', function(e){
     return;
   }
 
-  // Everything else (CSS/JS/fonts/images): cache-first, then network
+  // JS/CSS: network-first so fixes reach readers, cache as offline fallback
+  if(/\.(js|css)(\?|$)/.test(url.pathname + url.search)){
+    e.respondWith(
+      fetch(req).then(function(res){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(req, copy); });
+        return res;
+      }).catch(function(){ return caches.match(req); })
+    );
+    return;
+  }
+  // Everything else (fonts/images): cache-first, then network
   e.respondWith(
     caches.match(req).then(function(hit){
       if(hit) return hit;
