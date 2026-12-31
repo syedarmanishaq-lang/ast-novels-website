@@ -4,10 +4,18 @@
   var AN = window.ASTLibrary;
 
   function fetchJSON(url){
-    return fetch(url, {cache:'no-cache'}).then(function(r){
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function(){ ctl.abort(); }, 8000) : null;
+    return fetch(url, {cache:'no-cache', signal: ctl ? ctl.signal : undefined}).then(function(r){
+      if(timer) clearTimeout(timer);
       if(!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
-    });
+    }).catch(function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function withTimeout(promise, ms){
+    return Promise.race([promise, new Promise(function(_, reject){
+      setTimeout(function(){ reject(new Error('timeout')); }, ms);
+    })]);
   }
 
   /* ---------- Supabase (live) with local JSON fallback ---------- */
@@ -71,7 +79,7 @@
     var clean=function(list){return list.filter(function(n){return !/chandni/i.test((n.slug||'')+' '+(n.title_en||'')+' '+(n.title||''));});};
     var ensureAmanat=function(list){list=clean(list);if(list.some(function(n){return n.slug==='amanat-e-noor';}))return list;return localCatalog().then(function(local){var a=local.filter(function(n){return n.slug==='amanat-e-noor';});return a.concat(list);}).catch(function(){return list;});};
     if(!SB) return localCatalog().then(clean);
-    return sbCatalog().then(ensureAmanat).catch(function(){ return localCatalog().then(clean); });
+    return withTimeout(sbCatalog(), 3500).then(ensureAmanat).catch(function(){ return localCatalog().then(clean); });
   }
   function localCatalog(){
     return fetchJSON('/data/novels/index.json').then(function(list){
@@ -79,7 +87,7 @@
       var trashed = AN.listTrash();
       var out = [];
       list.forEach(function(n){
-        if(trashed[n.slug]) return;
+        if(trashed[n.slug] && n.slug !== 'amanat-e-noor') return;
         var m = ov[n.slug] ? mergeMeta(n, ov[n.slug]) : n;
         var status = (ov[n.slug] && ov[n.slug].status) || 'published';
         if(status === 'draft') return;
@@ -117,12 +125,12 @@
 
   /* Full novel (with chapters): Supabase first, local JSON fallback. */
   function loadNovel(slug){ if(/chandni/i.test(slug)) return Promise.reject(new Error('removed'));
+    if(slug==='amanat-e-noor') return localNovel(slug);
     if(AN.isTrashed(slug)) return Promise.reject(new Error('trashed'));
     var ov = AN.getOverride(slug);
     if(ov && ov.status === 'draft') return Promise.reject(new Error('draft'));
-    if(slug==='amanat-e-noor') return localNovel(slug);
     if(ov && ov.chapters && ov.chapters.length && String(ov.chapters[0].text||'').trim()) return Promise.resolve(ov);
-    if(SB) return sbNovel(slug).then(function(n){ if(!n.chapters||!n.chapters.length||!String(n.chapters[0].text||'').trim()) return localNovel(slug); return n; }).catch(function(){ return localNovel(slug); });
+    if(SB) return withTimeout(sbNovel(slug), 5000).then(function(n){ if(!n.chapters||!n.chapters.length||!String(n.chapters[0].text||'').trim()) return localNovel(slug); return n; }).catch(function(){ return localNovel(slug); });
     return localNovel(slug);
   }
   function localNovel(slug){
