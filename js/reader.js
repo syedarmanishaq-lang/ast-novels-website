@@ -1,4 +1,4 @@
-/* AST Novels — premium reader: themes, font size, RTL, bookmarks, progress.
+/* AST Library — premium reader: themes, font size, RTL, bookmarks, progress.
    External sources: novels can live on Google Drive or a direct URL.
    Privacy: the novel JSON stores ONLY a Drive file ID (never a full URL).
    This script builds the Google API request at runtime, so readers only ever
@@ -6,7 +6,7 @@
    and readers are never redirected to Drive. */
 (function(){
   'use strict';
-  var AN = window.ASTNovels, Site = null;
+  var AN = window.ASTLibrary, Site = null;
 
   /* ------------------------------------------------------------------
      DRIVE_API_KEY — Luffy: paste your Google Drive API key here.
@@ -151,13 +151,17 @@
   }
 
   document.addEventListener('DOMContentLoaded', function(){
-    Site = window.ASTNovelsSite;
+    Site = window.ASTLibrarySite;
     var root = document.getElementById('readerRoot');
     if(!root) return;
     var slug = new URLSearchParams(location.search).get('id');
     if(!slug){ location.href = 'library.html'; return; }
     var startCh = parseInt(new URLSearchParams(location.search).get('ch') || '0', 10) || 0;
-
+    root.innerHTML = '<div class="empty-state"><div class="big">Opening…</div><p>Preparing your book.</p></div>';
+    if(!Site || !Site.loadNovel){
+      root.innerHTML = '<div class="empty-state"><div class="big">Could not open this novel</div><p>Please refresh the page.</p><p style="margin-top:18px"><a class="btn" href="read.html?id=' + encodeURIComponent(slug) + '&ch=' + startCh + '">Try again</a></p></div>';
+      return;
+    }
     Site.loadNovel(slug).then(function(n){
       var u0 = n.language === 'ur';
       // loading indicator while external sources resolve
@@ -175,11 +179,30 @@
         root.innerHTML = sourceErrorHTML(n);
       });
     }).catch(function(){
-      root.innerHTML = '<div class="empty-state"><div class="big">Could not open this novel</div><p>Check your connection and try again.</p><p style="margin-top:18px"><a class="btn btn-ghost" href="library.html">Back to library</a></p></div>';
+      root.innerHTML = '<div class="empty-state"><div class="big">Could not open this novel</div><p>Check your connection and try again.</p><p style="margin-top:18px"><a class="btn" href="read.html?id=' + encodeURIComponent(slug) + '&ch=' + startCh + '">Try again</a> <a class="btn btn-ghost" href="library.html">Back to library</a></p></div>';
     });
   });
 
-  /* ================= text-mode reader (native chapters) ================= */
+  /* ================= copy protection (AST Library) =================
+   Deterrent only: screenshots cannot be fully blocked on the web.
+   NOTE: this disables the quote-share feature (it needs text selection).
+   The chapter body (#rBody .prose) cannot be selected, copied, or
+   right-clicked; copy/cut keyboard shortcuts are blocked there too. */
+function installCopyProtection(root){
+  if(!root || root.__cp) return;
+  root.__cp = true;
+  ['contextmenu','copy','cut','selectstart','dragstart'].forEach(function(ev){
+    root.addEventListener(ev, function(e){ e.preventDefault(); });
+  });
+  root.addEventListener('keydown', function(e){
+    if((e.ctrlKey || e.metaKey) &&
+       ['c','x','a','s','p','u'].indexOf((e.key || '').toLowerCase()) !== -1){
+      e.preventDefault();
+    }
+  });
+}
+
+/* ================= text-mode reader (native chapters) ================= */
   function startTextReader(n){
     var root = document.getElementById('readerRoot');
     root.innerHTML = '';
@@ -238,6 +261,7 @@
         '<button class="bookmark-fab" id="bmFab" aria-label="Bookmark this chapter" title="Bookmark this chapter">☆</button>';
       root.appendChild(shell);
       document.body.classList.add('reader-page');
+      installCopyProtection(shell.querySelector('#rBody'));
 
       var body = shell.querySelector('#rBody'),
           title = shell.querySelector('#rTitle'),
@@ -628,10 +652,10 @@
         ctx.fillText(n.title, 540, 890);
         ctx.fillStyle = '#B98A2F';
         ctx.font = '28px Georgia, serif';
-        ctx.fillText('\u2014 AST Novels', 540, 940);
+        ctx.fillText('\u2014 AST Library', 540, 940);
 
         var pageUrl = 'https://ast-novels.vercel.app/novel.html?id=' + encodeURIComponent(slug);
-        var shareText = '\u201C' + display + '\u201D \u2014 ' + n.title + ', via AST Novels ' + pageUrl;
+        var shareText = '\u201C' + display + '\u201D \u2014 ' + n.title + ', via AST Library ' + pageUrl;
         m.querySelector('#qWa').href = 'https://wa.me/?text=' + encodeURIComponent(shareText);
         m.querySelector('#qDownload').addEventListener('click', function(){
           cv.toBlob(function(blob){
@@ -650,7 +674,7 @@
               try{
                 var file = new File([blob], 'ast-novels-quote.png', {type: 'image/png'});
                 if(navigator.canShare({files: [file]})){
-                  navigator.share({files: [file], title: n.title + ' — AST Novels', text: shareText}).catch(function(){});
+                  navigator.share({files: [file], title: n.title + ' — AST Library', text: shareText}).catch(function(){});
                   done = true;
                 }
               }catch(e){}
@@ -702,7 +726,7 @@
 
       function render(){
         var c = n.chapters[ch];
-        document.title = (c.title || ('Chapter ' + (ch + 1))) + ' — ' + n.title + ' — AST Novels';
+        document.title = (c.title || ('Chapter ' + (ch + 1))) + ' — ' + n.title + ' — AST Library';
         title.textContent = n.title;
         sel.value = String(ch);
         findClear();
@@ -809,6 +833,7 @@
         '</div>';
       root.appendChild(shell);
       document.body.classList.add('reader-page');
+      installCopyProtection(shell.querySelector('#rBody'));
 
       var body = shell.querySelector('#rBody'),
           prog = shell.querySelector('#rProg'),
@@ -917,7 +942,7 @@
       paintTheme();
       var saved = store.get('progress', {})[slug];
       var startPage = (saved && saved.pdfPage) || 1;
-      document.title = n.title + ' — AST Novels';
+      document.title = n.title + ' — AST Library';
       setCur(startPage);
       renderAll(false);
       /* platform: reading-time stats */
